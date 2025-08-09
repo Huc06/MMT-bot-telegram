@@ -11,7 +11,7 @@ zircuit.initEvm();
 // Init bot
 const bot = new Telegraf(config.botToken);
 
-bot.start((ctx) => ctx.reply('Xin chào! Gõ /swap để thử ước tính hoán đổi trên Mainnet.'));
+bot.start((ctx) => ctx.reply('Hello! Type /swap to get swap estimates on Mainnet.'));
 
 bot.command('swap', handleSwapCommand);
 
@@ -32,7 +32,7 @@ bot.on('callback_query', (ctx) => {
 // Optional echo for text messages
 bot.on(message('text'), (ctx) => {
   if (!ctx.message.text.startsWith('/')) {
-    return ctx.reply('Gõ /swap để chọn cặp hoán đổi trên Mainnet.');
+    return ctx.reply('Type /swap to choose a swap pair on Mainnet.');
   }
 });
 

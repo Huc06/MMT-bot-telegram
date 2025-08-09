@@ -1,263 +1,217 @@
-# Zircuit Telegraf Bot
+# 🚀 Zircuit Trading Bot
 
-Telegram bot using Telegraf + Ethers with GUD Trading Engine integration for multi-chain swaps on both Mainnet and Testnet.
+A professional Telegram bot for getting real-time swap estimates using the GUD Trading Engine API and Zircuit SDK integration.
 
-## Features
+## ✨ Features
 
-- **Multi-chain Support**: Ethereum, Base, Optimism, Arbitrum, Zircuit, and testnets
-- **Dual Network Support**: Both Mainnet and Testnet networks
-- **GUD Trading Engine Integration**: Get swap estimates across different chains
-- **Interactive Swap Interface**: Hierarchical inline keyboard for network and pair selection
-- **EVM Integration**: Support for multiple chains with ethers.js
-- **Optional Transaction Execution**: Send transactions if `RELAYER_PRIVATE_KEY` is configured
-- **Testnet Testing**: Safe environment for testing swap functionality
+- 🔄 **Swap Estimates**: Get real-time swap estimates for mainnet tokens
+- 🌐 **Multi-Chain Support**: Ethereum, Base, Optimism, Arbitrum, and Zircuit mainnets
+- 💰 **Token Support**: ETH, USDC, USDT across different chains
+- 🎯 **Professional UI**: Clean inline keyboard interface
+- ⚡ **Fast Response**: Quick API integration with GUD Engine
+- 🔒 **Secure**: Optional relayer wallet for transaction execution
 
-## Getting Started
+## 🚀 Quick Start
 
-### 1. Clone this repo
+### Prerequisites
+- Node.js 18+ 
+- Telegram Bot Token
+- GUD Trading Engine API Key
+- Ethereum RPC URL
+
+### Installation
+
+1. **Clone the repository**
 ```bash
 git clone https://github.com/Huc06/zircuit-bot-telegram.git
 cd zircuit-bot-telegram
 ```
 
-### 2. Install dependencies
+2. **Install dependencies**
 ```bash
 npm install
 ```
 
-### 3. Configure environment variables
-Create `.env` from `.env.example` and fill values:
-
+3. **Configure environment variables**
 ```bash
-# Telegram Bot Configuration
-BOT_TOKEN=123456:abcdef...
-
-# EVM Configuration  
-RPC_URL=https://your.rpc.url
-
-# GUD Trading Engine Configuration
-GUD_API_KEY=your_gud_api_key_here
-
-# Optional: Relayer Wallet for Transaction Execution
-RELAYER_PRIVATE_KEY=0xoptional_private_key_here
+cp .env.example .env
+# Edit .env with your actual values
 ```
 
-**Required Variables:**
-- `BOT_TOKEN`: Telegram bot token from [@BotFather](https://t.me/BotFather)
-- `RPC_URL`: EVM RPC URL (used for all chains)
-- `GUD_API_KEY`: API key for GUD Trading Engine
-
-**Optional Variables:**
-- `RELAYER_PRIVATE_KEY`: If provided, enables transaction execution across all supported chains
-
-### 4. Start the bot
+4. **Start the bot**
 ```bash
 npm start
 ```
 
-## Commands
+## ⚙️ Configuration
 
-### `/swap` - Multi-chain Swap Estimates
-The bot now provides a hierarchical interface:
+### Environment Variables
 
-1. **Network Selection**: Choose between Mainnet or Testnet
-2. **Pair Selection**: Select specific swap pairs for the chosen network
+Create a `.env` file with the following variables:
 
-#### Mainnet Options
-- **ETH → USDC (Ethereum)**: Native ETH to USDC on Ethereum mainnet
-- **USDC → ETH (Ethereum)**: USDC to native ETH on Ethereum mainnet  
-- **USDC → USDT (Ethereum)**: USDC to USDT on Ethereum mainnet
-- **USDC → ETH (Base)**: USDC to native ETH on Base mainnet
+```env
+# Telegram Bot Token (required)
+BOT_TOKEN=your_telegram_bot_token_here
 
-#### Testnet Options
-- **ETH → USDC (Sepolia)**: Native ETH to USDC on Ethereum Sepolia testnet
-- **USDC → ETH (Sepolia)**: USDC to native ETH on Ethereum Sepolia testnet
-- **ETH → USDC (Base Sepolia)**: Native ETH to USDC on Base Sepolia testnet
-- **USDC → ETH (Base Sepolia)**: USDC to native ETH on Base Sepolia testnet
-- **ETH → USDC (Optimism Sepolia)**: Native ETH to USDC on Optimism Sepolia testnet
-- **ETH → USDC (Arbitrum Sepolia)**: Native ETH to USDC on Arbitrum Sepolia testnet
+# Ethereum RPC URL (required)
+RPC_URL=https://eth-mainnet.g.alchemy.com/v2/your_api_key
 
-When you select a pair:
-1. Bot calls GUD Trading Engine `/order/estimate` API
-2. Returns estimated destination amount, minimum amount, fees, and trade ID
-3. Shows chain information, network type, and slippage settings
-4. Provides navigation back to network selection
+# GUD Trading Engine API Key (required)
+GUD_API_KEY=your_gud_api_key_here
 
-## Supported Chains
-
-### Mainnet Networks
-| Chain | ID | Status |
-|-------|----|---------|
-| Ethereum Mainnet | 1 | ✅ |
-| Base | 8453 | ✅ |
-| Optimism | 10 | ✅ |
-| Arbitrum | 42161 | ✅ |
-| Zircuit | 48900 | ✅ |
-
-### Testnet Networks
-| Chain | ID | Status |
-|-------|----|---------|
-| Sepolia | 11155111 | ✅ |
-| Base Sepolia | 84532 | ✅ |
-| Optimism Sepolia | 11155420 | ✅ |
-| Arbitrum Sepolia | 421614 | ✅ |
-
-## Testnet Benefits
-
-- **Safe Testing**: Test swap functionality without real funds
-- **Development**: Perfect for developers testing integrations
-- **User Experience**: Users can learn the bot interface safely
-- **Cost Effective**: No gas fees on testnet transactions
-- **Multiple Networks**: Test across different L2 solutions
-
-## API Integration
-
-### GUD Trading Engine
-- **Base URL**: `https://trading.ai.zircuit.com/api/engine/v1`
-- **Authentication**: Bearer token via `GUD_API_KEY`
-- **Endpoints**:
-  - `POST /order/estimate` - Get swap estimates
-  - `GET /order/status?txHash={hash}` - Check trade status
-
-### Request Format
-```javascript
-{
-  srcChainId: 8453,        // Source chain ID
-  srcToken: "0x...",       // Source token address
-  srcAmountWei: "1000000", // Amount in wei
-  destToken: "0x...",      // Destination token address
-  destChainId: 48900,      // Destination chain ID
-  slippageBps: 100,        // Slippage tolerance (1% = 100)
-  userAccount: "0x...",    // User wallet address
-  destReceiver: "0x..."    // Destination receiver
-}
+# Optional: Relayer Private Key for transaction execution
+RELAYER_PRIVATE_KEY=0x1234...abcd
 ```
 
-## Customization
+### Supported Chains
 
-### Adding New Token Pairs
-Edit `src/commands/swap.js`:
+| Chain | Chain ID | Description |
+|-------|----------|-------------|
+| Ethereum | 1 | Ethereum Mainnet |
+| Base | 8453 | Base Network |
+| Optimism | 10 | Optimism Network |
+| Arbitrum | 42161 | Arbitrum One |
+| Zircuit | 48900 | Zircuit Network |
 
-```javascript
-const TOKENS = {
-  NEW_TOKEN: {
-    symbol: 'NEW',
-    address: '0x...',
-    decimals: 18,
-    chainId: config.chains.mainnet,
-    network: 'mainnet' // or 'testnet'
-  },
-  // ... existing tokens
-};
-```
+## 📱 Bot Commands
 
-### Adding New Chains
-Edit `src/config.js`:
+### Available Commands
 
-```javascript
-chains: {
-  // ... existing chains
-  newChain: 12345,
-}
-```
+- `/start` - Initialize the bot and show welcome message
+- `/swap` - Display swap pair selection menu
 
-### Modifying Swap Logic
-- **Estimate handling**: `src/services/gudEngine.js`
-- **EVM operations**: `src/services/zircuit.js`
-- **Bot commands**: `src/commands/swap.js`
-- **UI flow**: Update keyboard builders and callback handlers
+### Swap Pairs
 
-## Project Structure
+The bot supports the following mainnet swap pairs:
+
+- **ETH ↔ USDC** (Ethereum)
+- **USDC ↔ ETH** (Ethereum) 
+- **USDC ↔ USDT** (Ethereum)
+- **USDC ↔ ETH** (Base)
+
+## 🏗️ Architecture
 
 ```
 src/
-├── bot.js              # Main bot entry point with callback routing
-├── config.js           # Configuration and environment variables
-├── logger.js           # Console logging utility
+├── bot.js              # Main bot entry point
+├── config.js           # Configuration management
+├── logger.js           # Logging utility
 ├── commands/
-│   └── swap.js        # Swap command handlers with network selection
+│   └── swap.js        # Swap command handlers
 └── services/
-    ├── gudEngine.js    # GUD Trading Engine API client
-    └── zircuit.js      # EVM provider and wallet management
+    ├── gudEngine.js   # GUD Trading Engine API
+    └── zircuit.js     # EVM provider & wallet management
 ```
 
-## Development
+## 🔌 API Integration
+
+### GUD Trading Engine
+
+The bot integrates with the GUD Trading Engine API for swap estimates:
+
+- **Base URL**: `https://trading.ai.zircuit.com/api/engine/v1`
+- **Authentication**: Bearer token via `GUD_API_KEY`
+- **Endpoints**: `/order/estimate`, `/order/status`
+
+### Example API Request
+
+```javascript
+{
+  srcChainId: 1,
+  srcToken: "0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+  srcAmountWei: "10000000000000000", // 0.01 ETH
+  destToken: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606EB48",
+  destChainId: 1,
+  slippageBps: 100,
+  userAccount: "0x0000...",
+  destReceiver: "0x0000..."
+}
+```
+
+## 🎨 User Interface
+
+### Inline Keyboard Layout
+
+```
+┌─────────────────────────────────────┐
+│  ETH → USDC (Ethereum)             │
+│  USDC → ETH (Ethereum)             │
+│  USDC → USDT (Ethereum)            │
+│  USDC → ETH (Base)                 │
+└─────────────────────────────────────┘
+```
+
+### Response Format
+
+```
+🟢 Mainnet 🔄 Swap Estimate: 0.01 ETH → USDC
+📍 Chain: mainnet (ID: 1)
+💰 Expected Amount: 18.45 USDC
+⚠️ Minimum Amount: 18.27 USDC
+🆔 Trade ID: abc123...
+💸 Fees: {...}
+```
+
+## 🚀 Development
+
+### Running in Development Mode
+
+```bash
+# Start with nodemon for auto-reload
+npm run dev
+
+# Or start normally
+npm start
+```
 
 ### Adding New Features
-1. Create new command files in `src/commands/`
-2. Add new services in `src/services/`
-3. Update `src/bot.js` to register new commands and callbacks
-4. Test with different chain and network configurations
 
-### UI Flow
-The bot now uses a hierarchical callback system:
-- `network:mainnet` → Shows mainnet pairs
-- `network:testnet` → Shows testnet pairs  
-- `pair:TOKEN1-TOKEN2-CHAIN` → Executes swap estimate
-- `network:back` → Returns to network selection
+1. **New Commands**: Add handlers in `src/commands/`
+2. **New Services**: Extend `src/services/`
+3. **New Chains**: Update `src/config.js` and token definitions
 
-### Error Handling
-The bot includes comprehensive error handling for:
-- HTTP errors (400, 401, 404, 429, 500)
-- Invalid private keys
-- Network failures
-- API rate limits
-- Callback routing errors
+### Testing
 
-### Logging
-All operations are logged with timestamps:
-- `[INFO]` - General information
-- `[WARN]` - Non-critical warnings
-- `[ERROR]` - Error conditions
-- `[DEBUG]` - Debug information
+```bash
+# Test bot functionality
+npm test
 
-## Troubleshooting
+# Check code quality
+npm run lint
+```
 
-### Common Issues
+## 📚 Documentation
 
-**"Unauthorized (401)" Error**
-- Check your `GUD_API_KEY` is correct
-- Ensure the API key has proper permissions
-- Verify the key format (no quotes needed)
+- **[Telegram Setup Guide](TELEGRAM_SETUP.md)** - Complete bot setup instructions
+- **[API Documentation](https://trading.ai.zircuit.com/api/docs)** - GUD Engine API reference
+- **[Zircuit Documentation](https://docs.zircuit.com/)** - Zircuit network information
 
-**"Relayer wallet not configured" Error**
-- Set `RELAYER_PRIVATE_KEY` in `.env`
-- Ensure the private key is valid (0x + 64 hex chars)
-- Check RPC URL connectivity
-
-**"Unsupported chain" Error**
-- Verify the chain ID is in the supported list
-- Check chain configuration in `config.js`
-
-**Callback not working**
-- Ensure the bot is handling the correct callback types
-- Check callback data format in the swap command
-- Verify the bot has proper permissions
-
-## Dependencies
-
-- **telegraf**: Telegram Bot Framework
-- **ethers**: Ethereum library for EVM interactions
-- **axios**: HTTP client for API requests
-- **dotenv**: Environment variable management
-
-## License
-
-MIT License - see LICENSE file for details.
-
-## Support
-
-For issues and questions:
-1. Check the troubleshooting section above
-2. Review the GUD Trading Engine API documentation
-3. Test on testnet networks first
-4. Open an issue on GitHub
-
-## Contributing
+## 🤝 Contributing
 
 1. Fork the repository
 2. Create a feature branch
 3. Make your changes
-4. Test on both mainnet and testnet
-5. Add tests if applicable
-6. Submit a pull request 
+4. Add tests if applicable
+5. Submit a pull request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🆘 Support
+
+- **Issues**: [GitHub Issues](https://github.com/Huc06/zircuit-bot-telegram/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/Huc06/zircuit-bot-telegram/discussions)
+- **Telegram**: Contact the bot directly for support
+
+## 🔮 Roadmap
+
+- [ ] **Price Feeds**: Real-time token price information
+- [ ] **Portfolio Tracking**: User portfolio management
+- [ ] **Alert System**: Price and trade alerts
+- [ ] **Multi-language Support**: Internationalization
+- [ ] **Advanced Trading**: Limit orders and DCA strategies
+
+---
+
+**🎉 Built with ❤️ for the Zircuit community!** 

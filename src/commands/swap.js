@@ -59,7 +59,7 @@ function buildPairsKeyboard() {
 }
 
 async function handleSwapCommand(ctx) {
-  await ctx.reply('Chọn cặp swap trên Mainnet:', buildPairsKeyboard());
+  await ctx.reply('Choose a swap pair on Mainnet:', buildPairsKeyboard());
 }
 
 async function handlePairCallback(ctx) {
@@ -73,7 +73,7 @@ async function handlePairCallback(ctx) {
     const dst = TOKENS[dstSym];
 
     if (!src || !dst) {
-      return ctx.answerCbQuery('Cặp token không hợp lệ');
+      return ctx.answerCbQuery('Invalid token pair');
     }
 
     // Example amounts based on token type
@@ -85,7 +85,7 @@ async function handlePairCallback(ctx) {
     };
     const amount = defaultAmounts[srcSym] || 1;
 
-    await ctx.answerCbQuery(`Đang ước tính ${srcSym} → ${dstSym} trên ${chainName}...`, { show_alert: false });
+    await ctx.answerCbQuery(`Getting estimate for ${srcSym} → ${dstSym} on ${chainName}...`, { show_alert: false });
 
     const estimate = await gudEngine.getEstimate({
       srcChainId: src.chainId,
@@ -103,7 +103,7 @@ async function handlePairCallback(ctx) {
     const tx = estimate.data?.tx || estimate.tx;
 
     if (!trade) {
-      return ctx.reply('Không thể lấy thông tin estimate từ GUD Engine');
+      return ctx.reply('Unable to get estimate data from GUD Engine');
     }
 
     const destAmount = trade.destTokenAmount;
@@ -115,27 +115,27 @@ async function handlePairCallback(ctx) {
     const minAmountFormatted = minExpectedAmount ? formatAmount(String(minExpectedAmount), dst.decimals) : 'N/A';
 
     const lines = [
-      `🟢 Mainnet 🔄 Ước tính hoán đổi ${amount} ${src.symbol} → ${dst.symbol}`,
+      `🟢 Mainnet 🔄 Swap Estimate: ${amount} ${src.symbol} → ${dst.symbol}`,
       `📍 Chain: ${chainName} (ID: ${src.chainId})`,
-      `💰 Số lượng nhận (ước tính): ${destAmountFormatted} ${dst.symbol}`,
-      `⚠️ Số lượng tối thiểu: ${minAmountFormatted} ${dst.symbol}`,
+      `💰 Expected Amount: ${destAmountFormatted} ${dst.symbol}`,
+      `⚠️ Minimum Amount: ${minAmountFormatted} ${dst.symbol}`,
       `🆔 Trade ID: ${tradeId || 'N/A'}`,
     ];
 
     if (fees) {
-      lines.push(`💸 Phí: ${JSON.stringify(fees)}`);
+      lines.push(`💸 Fees: ${JSON.stringify(fees)}`);
     }
 
     // Add back button
     const backKeyboard = Markup.inlineKeyboard([
-      [Markup.button.callback('🔙 Quay lại', 'swap:back')]
+      [Markup.button.callback('🔙 Back', 'swap:back')]
     ]);
 
     return ctx.reply(lines.join('\n'), backKeyboard);
   } catch (e) {
     log.error('Estimate error:', e);
-    const msg = e && e.message ? e.message : 'Đã xảy ra lỗi khi lấy estimate';
-    return ctx.reply(`❌ Lỗi: ${msg}`);
+    const msg = e && e.message ? e.message : 'An error occurred while getting estimate';
+    return ctx.reply(`❌ Error: ${msg}`);
   }
 }
 
@@ -143,12 +143,12 @@ async function handleSwapBackCallback(ctx) {
   try {
     const data = ctx.callbackQuery.data;
     if (data === 'swap:back') {
-      await ctx.editMessageText('Chọn cặp swap trên Mainnet:', buildPairsKeyboard());
+      await ctx.editMessageText('Choose a swap pair on Mainnet:', buildPairsKeyboard());
       await ctx.answerCbQuery();
     }
   } catch (e) {
     log.error('Swap back callback error:', e);
-    await ctx.answerCbQuery('❌ Lỗi khi quay lại');
+    await ctx.answerCbQuery('❌ Error going back');
   }
 }
 
